@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pretensoes:exportar": "node analise/exportar.mjs",
+    "pretensoes:analisar": "node analise/analisar.mjs",
+    "pretensoes:exemplo": "node analise/gerar-exemplo.mjs && node analise/analisar.mjs analise/dados/respostas-exemplo.json --turmas=analise/dados/turmas-exemplo.csv"
   },
   "dependencies": {
     "firebase": "^10.7.1",

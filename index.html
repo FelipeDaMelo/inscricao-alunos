@@ -6,6 +6,10 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Inscrição</title>
+    <script>
+      // /pretensoes (sem barra) cai aqui em alguns servidores: manda para a plataforma de pretensões.
+      if (/^\/pretensoes(\.html)?$/i.test(location.pathname)) location.replace('/pretensoes/' + location.search);
+    </script>
   </head>
   <body>
     <div id="root"></div>

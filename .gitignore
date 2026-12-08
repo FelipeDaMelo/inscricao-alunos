@@ -1,2 +1,5 @@
 node_modules
 dist
+# dados pessoais dos alunos (gerados pelos scripts de analise)
+analise/dados/
+analise/saida/

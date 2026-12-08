@@ -1,0 +1,74 @@
+{
+  "_leia": "Estrutura usada pela alocação (node analise/analisar.mjs). Cada grupo é uma divisão independente: o aluno recebe exatamente uma sala por grupo. Hoje: as turmas da 3ª série de 2027 (3AM/3BM/3CM) montadas por área de interesse. Perfis das turmas confirmados pelo professor em 08/12/2026. 'afinidade' vai de 0 a 3 por área (ids em src/pretensoes/catalogo.js). 'reforco' lista os ids de REFORCO que puxam o aluno para a sala. 'capacidade' é o teto de alunos; com 103 alunos em 3 turmas, 35 dá folga de 2. 'origem': turma de 2026 que corresponde a esta (2AM → 3AM); quem ainda não sabe a área, quem não respondeu e quem não coube na turma da área ficam na turma de origem. 'alocarSemResposta': incluir quem não respondeu (na turma de origem).",
+  "anoLetivo": 2027,
+  "pesos": {
+    "areaCurso1": 3,
+    "areaCurso2": 1,
+    "reforcoPorItem": 1
+  },
+  "grupos": [
+    {
+      "id": "turmas",
+      "nome": "Turmas 3ª série 2027",
+      "alocarSemResposta": true,
+      "salas": [
+        {
+          "id": "3AM",
+          "nome": "3AM - Exatas e Tecnologia",
+          "origem": "2AM",
+          "capacidade": 35,
+          "afinidade": {
+            "exatas": 3,
+            "computacao": 3,
+            "negocios": 1,
+            "saude": 1,
+            "humanas": 0,
+            "linguagens": 0,
+            "indefinido": 1
+          },
+          "reforco": [
+            "matematica"
+          ]
+        },
+        {
+          "id": "3BM",
+          "nome": "3BM - Biológicas e Saúde",
+          "origem": "2BM",
+          "capacidade": 35,
+          "afinidade": {
+            "saude": 3,
+            "exatas": 1,
+            "computacao": 0,
+            "negocios": 0,
+            "humanas": 1,
+            "linguagens": 0,
+            "indefinido": 1
+          },
+          "reforco": [
+            "natureza"
+          ]
+        },
+        {
+          "id": "3CM",
+          "nome": "3CM - Humanas, Linguagens e Negócios",
+          "origem": "2CM",
+          "capacidade": 35,
+          "afinidade": {
+            "humanas": 3,
+            "linguagens": 3,
+            "negocios": 2,
+            "saude": 0,
+            "exatas": 0,
+            "computacao": 0,
+            "indefinido": 1
+          },
+          "reforco": [
+            "humanas",
+            "linguagens",
+            "redacao"
+          ]
+        }
+      ]
+    }
+  ]
+}
