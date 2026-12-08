@@ -23,7 +23,12 @@ A FIO de terça e quinta é escolhida depois pelos próprios alunos no portal (`
 1. Os alunos respondem em `/pretensoes/`. Entram com a matrícula; só a 2ª série (`SERIE_ALVO`) pode entrar.
    - **O envio é definitivo**: quem já respondeu vê só um resumo, sem editar.
    - O prazo é `PRAZO` em `catalogo.js`: domingo, 13/12/2026, às 23h59. Depois dele, ninguém novo consegue enviar.
-   - As duas travas funcionam só no navegador do aluno. A garantia real vem das regras do Firestore: `create` permitido, `update` e `delete` negados.
+   - As regras do Firestore garantem as duas travas no servidor. Estão em `firestore.rules` e foram publicadas em 08/12/2026 com `firebase deploy --only firestore:rules`.
+     - Na coleção de pretensões: `create` só até o prazo e com `matricula` igual ao id do documento; `update` e `delete` negados.
+     - O resto do banco (portal da FIO) continua com acesso livre, como antes.
+     - **Cuidado:** a regra curinga exclui a coleção de pretensões de propósito. Se ela voltar a valer para todas as coleções, a trava deixa de funcionar.
+     - Mudar o prazo exige alterar dois lugares: `PRAZO` em `catalogo.js` e a data em `firestore.rules`. Depois, publicar as regras de novo.
+     - Para corrigir ou apagar uma resposta, use o console do Firebase: pelo código não é mais possível.
 2. `node analise/exportar.mjs`: baixa a coleção do Firestore para `analise/dados/respostas.json`.
    - A lista oficial de turmas está em `analise/dados/turmas-2026.csv`, com as colunas `matricula;turma;situacao;nome`. O professor a forneceu em 08/12/2026 e o texto original está em `turmas-2026-bruto.txt`.
      - Alunos com `situacao=transferido` saem da análise.

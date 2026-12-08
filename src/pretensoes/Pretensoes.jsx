@@ -25,6 +25,18 @@ const FORM_VAZIO = {
   observacoes: '',
 };
 
+// Traduz erros de conexão do Firestore para uma mensagem que o aluno entenda.
+const mensagemDeErro = (err) => {
+  const m = String(err?.message || err);
+  if (/offline|unavailable|network|Failed to fetch/i.test(m) || err?.code === 'unavailable') {
+    return 'Sem conexão com o servidor. Verifique sua internet (ou troque de rede/desative o bloqueador de anúncios) e tente de novo. Suas respostas NÃO foram enviadas.';
+  }
+  if (err?.code === 'permission-denied' || /permission/i.test(m)) {
+    return 'O servidor recusou a operação (permissão). Avise o prof. Felipe.';
+  }
+  return m;
+};
+
 const inputCls = 'w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none';
 const labelCls = 'block text-sm font-bold text-slate-700 mb-2';
 
@@ -116,7 +128,7 @@ const Pretensoes = () => {
         setScreen('form');
       }
     } catch (err) {
-      setMsg(err.message);
+      setMsg(mensagemDeErro(err));
     } finally {
       setProcessando(false);
     }
@@ -170,7 +182,7 @@ const Pretensoes = () => {
         setEnviado(snap.data());
         setScreen('resumo');
       } else {
-        setMsg('Erro ao enviar: ' + err.message);
+        setMsg('Erro ao enviar: ' + mensagemDeErro(err));
       }
     } finally {
       setProcessando(false);
