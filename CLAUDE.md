@@ -20,7 +20,10 @@ A FIO de terça e quinta é escolhida depois pelos próprios alunos no portal (`
 
 ### Fluxo
 
-1. Os alunos respondem em `/pretensoes/`. Entram com a matrícula; só a 2ª série (`SERIE_ALVO`) pode entrar. Podem editar depois.
+1. Os alunos respondem em `/pretensoes/`. Entram com a matrícula; só a 2ª série (`SERIE_ALVO`) pode entrar.
+   - **O envio é definitivo**: quem já respondeu vê só um resumo, sem editar.
+   - O prazo é `PRAZO` em `catalogo.js`: domingo, 13/12/2026, às 23h59. Depois dele, ninguém novo consegue enviar.
+   - As duas travas funcionam só no navegador do aluno. A garantia real vem das regras do Firestore: `create` permitido, `update` e `delete` negados.
 2. `node analise/exportar.mjs`: baixa a coleção do Firestore para `analise/dados/respostas.json`.
    - A lista oficial de turmas está em `analise/dados/turmas-2026.csv`, com as colunas `matricula;turma;situacao;nome`. O professor a forneceu em 08/12/2026 e o texto original está em `turmas-2026-bruto.txt`.
      - Alunos com `situacao=transferido` saem da análise.
