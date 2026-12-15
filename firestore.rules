@@ -9,10 +9,10 @@ service cloud.firestore {
     }
 
     // Pretensões universitárias (2ª → 3ª série 2027): envio definitivo e com prazo.
-    // Prazo: domingo 13/12/2026 23:59:59 em Brasília = 14/12/2026 03:00 UTC.
+    // Prazo: quarta 16/12/2026 23:59:59 em Brasília = 17/12/2026 03:00 UTC (prorrogado em 14/12; era domingo 13/12).
     match /pretensoes_3em_2027/{matricula} {
       allow read: if true;
-      allow create: if request.time < timestamp.date(2026, 12, 14) + duration.value(3, 'h')
+      allow create: if request.time < timestamp.date(2026, 12, 17) + duration.value(3, 'h')
                     && request.resource.data.matricula == matricula;
       allow update, delete: if false;
     }

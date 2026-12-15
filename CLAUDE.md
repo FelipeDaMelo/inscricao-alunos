@@ -22,8 +22,9 @@ A FIO de terça e quinta é escolhida depois pelos próprios alunos no portal (`
 
 1. Os alunos respondem em `/pretensoes/`. Entram com a matrícula; só a 2ª série (`SERIE_ALVO`) pode entrar.
    - **O envio é definitivo**: quem já respondeu vê só um resumo, sem editar.
-   - O prazo é `PRAZO` em `catalogo.js`: domingo, 13/12/2026, às 23h59. Depois dele, ninguém novo consegue enviar.
-   - As regras do Firestore garantem as duas travas no servidor. Estão em `firestore.rules` e foram publicadas em 08/12/2026 com `firebase deploy --only firestore:rules`.
+   - O prazo é `PRAZO` em `catalogo.js`: **quarta, 16/12/2026, às 23h59**. Depois dele, ninguém novo consegue enviar.
+     - Foi prorrogado em 14/12. O prazo original era domingo, 13/12, e até ele tinham respondido 45 de 97 alunos (46%).
+   - As regras do Firestore garantem as duas travas no servidor. Estão em `firestore.rules` e foram publicadas em 08/12/2026 e republicadas em 14/12, com o prazo novo, com `firebase deploy --only firestore:rules`.
      - Na coleção de pretensões: `create` só até o prazo e com `matricula` igual ao id do documento; `update` e `delete` negados.
      - O resto do banco (portal da FIO) continua com acesso livre, como antes.
      - **Cuidado:** a regra curinga exclui a coleção de pretensões de propósito. Se ela voltar a valer para todas as coleções, a trava deixa de funcionar.

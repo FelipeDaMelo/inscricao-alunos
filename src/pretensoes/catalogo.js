@@ -10,7 +10,7 @@ export const ANO_DESTINO = 2027;
 export const TURMAS = ['2AM', '2BM', '2CM'];
 
 // Prazo para responder (horário de Brasília). Depois disso ninguém envia; quem já respondeu ainda vê o resumo.
-export const PRAZO = '2026-12-13T23:59:59-03:00';
+export const PRAZO = '2026-12-16T23:59:59-03:00'; // prorrogado em 14/12 (era domingo 13/12)
 export const prazoEncerrado = () => Date.now() > new Date(PRAZO).getTime();
 export const prazoTexto = () => new Date(PRAZO).toLocaleString('pt-BR', {
   weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo',
